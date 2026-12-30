@@ -1,0 +1,14 @@
+.pick p { font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); font-weight: 680; line-height: 1.25; }
+.pick div { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 14px; padding-left: 7px; }
+.pick button { position: relative; isolation: isolate; min-height: 46px; padding: 0 19px; font-size: 1rem; font-weight: 640; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.pick button::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 9px; background: var(--c); box-shadow: inset 0 0 0 2px var(--ink); transform: skewX(var(--lean)); transition: transform 0.45s var(--snap), box-shadow 0.2s; }
+.pick .unsure { --c: var(--ink); color: var(--mint); }
+@media (hover: hover) { .pick button:hover::before { transform: skewX(0) scale(1.03, 1.08); } }
+.pick button[aria-pressed='true']::before { transform: skewX(0) scale(1.03, 1.08); box-shadow: inset 0 0 0 4px var(--ink); }
+.pick .unsure[aria-pressed='true']::before { box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 5px var(--mint); }
+.pick button:focus-visible { outline: none; }
+.pick button:focus-visible::before { outline: 3px solid var(--focus, #0a7c8f); outline-offset: 3px; }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .pick div { gap: 8px 11px; margin-top: 10px; }
+  .pick button { min-height: 44px; padding: 0 13px; font-size: 0.9375rem; }
+}

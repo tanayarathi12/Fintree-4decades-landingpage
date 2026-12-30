@@ -1,0 +1,75 @@
+.scene { position: relative; height: 340vh; color: var(--mint); }
+/* its black lies under the 3D and its words above it */
+.stop { position: absolute; inset: 0; z-index: 0; background: var(--ink); pointer-events: none; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; z-index: 2; }
+.top { position: absolute; inset: clamp(92px, 13svh, 150px) var(--gutter) auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 4vw; }
+.title { width: min(43vw, 78svh); }
+
+/* widths are the letters' own, in ems (lib/fits.ts), so nothing jumps. The name keeps its shape while it fades out too */
+.turn i { font-style: normal; display: inline-block; white-space: pre; vertical-align: bottom; transition: width 0.9s var(--snap), opacity 0.35s; }
+.zero { width: calc(var(--zero) * 1em); }
+.zero b { display: inline-block; font-weight: inherit; transform-origin: 85% 82%; }
+.years { width: calc(var(--years) * 1em); overflow-x: clip; }
+.decades { width: 0; opacity: 0; overflow-x: clip; }
+.scene:is([data-beat^='all'], [data-beat='three']) .turn { --wd: var(--to); }
+.scene:is([data-beat^='all'], [data-beat='three']) .zero { width: 0; }
+.scene:is([data-beat^='all'], [data-beat='three']) .zero b { animation: off 1.1s both; }
+.scene:is([data-beat^='all'], [data-beat='three']) .years { width: 0; opacity: 0; }
+.scene:is([data-beat^='all'], [data-beat='three']) .decades { width: calc(var(--decades) * 1em); opacity: 1; }
+@keyframes off {
+  0% { transform: none; animation-timing-function: ease-in; }
+  38% { transform: translateX(0.1em) rotate(38deg); animation-timing-function: var(--fall); }
+  100% { transform: translate(0.9em, 105vh) rotate(210deg); }
+}
+
+.count { display: grid; justify-items: end; font-variant-numeric: tabular-nums; }
+/* exactly as tall as the two lines of the headline beside it */
+.year { font-weight: 800; font-stretch: 100%; font-size: calc(var(--head) * 2.312); margin-top: calc(var(--head) * -0.082); line-height: 0.86; letter-spacing: -0.03em; }
+.nth { font-size: clamp(1rem, 1.3vw, 1.25rem); font-weight: 520; margin-top: 0.9em; }
+.note { margin-top: 1.2em; font-size: clamp(1.0625rem, 1.5vw, 1.4375rem); line-height: 1.36; font-weight: 480; max-width: 22em; text-wrap: pretty; }
+.bands { position: absolute; inset: 0; pointer-events: none; }
+.bands li { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 700; font-size: clamp(0.875rem, 1.15vw, 1.125rem); font-variant-numeric: tabular-nums; }
+.bands span { position: relative; isolation: isolate; padding: 0.3em 0.7em; color: var(--ink); }
+.bands span::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 6px; background: #f3f8f0; transform: skewX(var(--lean)); }
+.bands li:nth-child(2) span::before { background: #ffe14d; }
+.bands li:nth-child(3) span::before { background: #cfe5dd; }
+.bands li:nth-child(4) span::before { background: #5ce0f7; }
+.weeks { position: absolute; inset: 0; pointer-events: none; }
+.weeks li { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: var(--ink); font-size: 100px; font-weight: 800; line-height: 0; letter-spacing: -0.02em; opacity: 0; transition: opacity 0.2s; }
+.scene[data-beat='three'][data-gone='false'] .weeks li { opacity: 1; transition: opacity 0.5s 0.55s; }
+.scene[data-beat='three'][data-gone='false'] .weeks li:nth-child(2) { transition-delay: 0.7s; }
+.scene[data-beat='three'][data-gone='false'] .weeks li:nth-child(3) { transition-delay: 0.85s; }
+.three { position: absolute; left: var(--gutter); top: clamp(92px, 13svh, 150px); }
+.three :global(.fit) { width: min(54vw, 100svh); }
+/* the headline before it fades first */
+:global(.js:not(.still)) .scene[data-beat='three'] .three :global(.fit) > * { transition-delay: 0.2s; }
+:global(.js:not(.still)) .scene[data-beat='three'] .three :global(.fit) > :nth-child(2) { transition-delay: 0.27s; }
+.go { margin-top: 24px; padding: 3px 14px 3px 6.5px; }
+
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .scene { height: 300vh; }
+  .top { flex-direction: column; gap: 1.6svh; top: clamp(78px, 10.4svh, 112px); }
+  .title { width: min(calc(100vw - 2 * var(--gutter)), 46svh); }
+  .count { justify-items: start; grid-auto-flow: column; align-items: end; gap: 14px; }
+  .year { font-size: min(23vw, 12svh); margin-top: 0; }
+  .nth { margin: 0 0 0.35em; }
+  .three { top: clamp(78px, 10.4svh, 112px); right: var(--gutter); }
+  .three :global(.fit) { width: min(100%, 52svh); }
+  .note { margin-top: 0.9em; }
+}
+
+/* don't point at slabs that aren't there */
+:global(html:not(.world-on)) .bands, :global(html:not(.world-on)) .weeks, :global(html.still) .weeks { display: none; }
+:global(html.world-off) .slabs, :global(html.still) .slabs { display: none; }
+
+/* motion off, or no scripts: the same words, one after another */
+:global(html.still) .stop, :global(html:not(.js)) .stop { display: none; }
+:global(html.still) .scene, :global(html:not(.js)) .scene { z-index: 2; height: auto; padding: 110px var(--gutter) 90px; background: var(--ink); }
+:global(html.still) .stage, :global(html:not(.js)) .stage { position: static; height: auto; overflow: visible; }
+:global(html.still) .top, :global(html:not(.js)) .top, :global(html.still) .three, :global(html:not(.js)) .three { position: static; }
+:global(html.still) .three, :global(html:not(.js)) .three { margin-top: 72px; }
+:global(html.still) .count, :global(html.still) .bands, :global(html:not(.js)) .count, :global(html:not(.js)) .bands { display: none; }
+:global(html.still) .title, :global(html:not(.js)) .title, :global(html.still) .three :global(.fit), :global(html:not(.js)) .three :global(.fit) { width: min(100%, 620px); }
+:global(html.still) .turn, :global(html:not(.js)) .turn { --wd: var(--to); }
+:global(html.still) .zero, :global(html:not(.js)) .zero, :global(html.still) .years, :global(html:not(.js)) .years { display: none; }
+:global(html.still) .decades, :global(html:not(.js)) .decades { width: auto; opacity: 1; }

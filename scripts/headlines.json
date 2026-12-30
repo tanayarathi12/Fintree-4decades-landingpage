@@ -1,0 +1,21 @@
+{
+  "heroWide": { "lines": ["Find the career that fits you.", "Not the one you |f|a|l|l| into."] },
+  "heroTall": { "lines": ["Find the career", "that fits you.", "Not the one", "you |f|a|l|l| into."], "add": [0, 0, 0, 0.07] },
+  "advice": { "lines": ["Everyone has advice.", "Nobody lets you try."] },
+  "adviceTall": { "lines": ["Everyone", "has advice.", "Nobody", "lets you try."] },
+  "demo": { "lines": ["Try a year on", "an equity", "research desk."] },
+  "years": { "lines": ["A career lasts", "4|0| years."], "also": ["4| Decades."], "parts": [["zero", "0", 1], ["years", " years.", 1], ["decades", " Decades.", 2]] },
+  "weeks": { "lines": ["Try the work", "for 3 weeks first."] },
+  "steps": { "lines": ["Your next", "5 steps"] },
+  "research": { "lines": ["Equity", "Research"] },
+  "banking": { "lines": ["Investment", "Banking"] },
+  "wealth": { "lines": ["Private", "Wealth"] },
+  "venture": { "lines": ["Venture", "Capital"] },
+  "again": { "lines": ["Which one felt", "most like you?"] },
+  "advisors": { "lines": ["Meet our advisors."] },
+  "count": { "lines": ["80,000+"] },
+  "price": { "lines": ["Try 4 careers for less than one wrong choice costs you."] },
+  "priceTall": { "lines": ["Try 4 careers for", "less than one wrong", "choice costs you."] },
+  "faq": { "lines": ["Questions before", "you start?"] },
+  "finale": { "lines": ["Your 40 years.", "Your call."] }
+}

@@ -1,0 +1,99 @@
+@font-face { font-family: Archivo; src: url(/fonts/archivo-latin.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Archivo; src: url(/fonts/archivo-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02BA, U+20A0-20AB, U+20AD-20C4, U+2113; }
+@font-face { font-family: 'Rethink Sans'; src: url(/fonts/rethink-latin.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --ink: #0e0e0e;
+  --mint: #f9fff6;
+  --cream: #faf5ec;
+  --yellow: #ffda00;
+  --sage: #9cb6ae;
+  --cyan: #00cce8;
+  --deep: #1e2f2b;
+  --world: #f9fff6;
+  --lean: -19deg;
+  --gutter: clamp(20px, 4.4vw, 84px);
+  /* headlines, and the smaller ones inside a scene */
+  --head: min(4.2vw, 7.5svh, 76px);
+  --head-2: min(3.3vw, 6svh, 60px);
+  /* the footer's height: the last scene lets it slide over its own end */
+  --foot: 184px;
+  --snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --fall: cubic-bezier(0.55, 0, 0.9, 0.45);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+/* scenes carry their own colour until the slab world is running, and if it never does */
+html:not(.world-on) [data-ground] { background: var(--ground); }
+/* with motion off the world shows in the first and last scenes only; the rest stand on plain colour */
+html { background: var(--world); color: var(--ink); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
+/* what has keyboard focus must not end up under the phone's bottom bar */
+@media (max-aspect-ratio: 9/10), (max-width: 700px) { html { scroll-padding-bottom: 96px; } :root { --head: 100vw; } }
+@media (max-aspect-ratio: 9/10), (max-width: 1080px), (max-height: 559px) { :root { --foot: 0px; } }
+html.still, html:not(.js) { --foot: 0px; }
+body { margin: 0; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 1.0625rem; line-height: 1.5; font-weight: 430; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+::selection { background: var(--yellow); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--focus, #0a7c8f); outline-offset: 4px; border-radius: 6px; }
+[data-tone='dark'] { --focus: var(--yellow); }
+/* places the page moves focus to for a reader; nothing to press there, so no ring */
+section:focus, main:focus, dialog:focus, h2[tabindex='-1']:focus, h3[tabindex='-1']:focus { outline: none; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Type that fits: every line is stretched on Archivo's width axis to fill the same measure, from ink to ink.
+   --s is the size, in hundredths of the container; each line carries its own --w, and --l, the empty space its
+   first letter brings along. On wide screens --head keeps every headline to one calm size; --cap overrides it. */
+.fit { display: block; container-type: inline-size; font-weight: 800; line-height: 0.9; }
+.fit > * { --wd: var(--w); display: block; margin-left: calc(var(--l, 0) * -1em); letter-spacing: -0.006em; white-space: nowrap; font-size: min(calc(var(--s) * 1cqw), var(--cap, var(--head))); font-stretch: calc(var(--wd) * 1%); }
+
+/* Held until its beat, then it stretches to fit. Without scripts, or with motion off, everything is simply there. */
+.js:not(.still) .hold { pointer-events: none; }
+.js:not(.still) .hold.on { pointer-events: auto; }
+.js:not(.still) .fit.hold > * { font-stretch: 62%; opacity: 0; transform: translateY(0.16em); transition: opacity 0.22s linear, transform 0.3s ease-in, font-stretch 0.3s ease-in; }
+.js:not(.still) .fit.hold.on > * { font-stretch: calc(var(--wd) * 1%); opacity: 1; transform: none; transition: opacity 0.3s linear, transform 0.9s var(--snap), font-stretch 1s var(--snap); }
+.js:not(.still) .fit.hold.on > :nth-child(2) { transition-delay: 0.07s; }
+.js:not(.still) .fit.hold.on > :nth-child(3) { transition-delay: 0.14s; }
+.js:not(.still) .fit.hold.on > :nth-child(4) { transition-delay: 0.21s; }
+/* everything else is uncovered along the logo's lean. The mask goes as soon as it is done: Safari can get stuck on one that stays */
+.js:not(.still) .rise.hold { opacity: 0; transition: opacity 0.16s linear; }
+.js:not(.still) .rise.hold.on { opacity: 1; transition: opacity 0.01s; animation: uncover 0.75s cubic-bezier(0.45, 0.05, 0.2, 1) calc(0.08s + var(--d, 0s)) backwards; }
+@keyframes uncover { from { clip-path: polygon(-4% -24%, -4% -24%, -16% 124%, -16% 124%); } to { clip-path: polygon(-4% -24%, 136% -24%, 124% 124%, -16% 124%); } }
+
+/* Five columns shared by the advisors, the price, its small print, the FAQ and the footer: one for each card and
+   one for the next step. A short window makes the cards smaller; the outer edges never leave the page margin. */
+@media (min-aspect-ratio: 9/10) and (min-width: 700.02px) {
+  .five { --g: clamp(16px, 1.68vw, 32px); display: grid; grid-template-columns: repeat(4, minmax(0, min((100% - 4 * var(--g)) / 5.5, 29.4svh))) minmax(0, 1fr); column-gap: var(--g); }
+}
+
+/* Buttons are slabs. They stand up straight when you reach for them. */
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.7em; min-height: 58px; padding: 0 1.9em; font-weight: 680; font-size: 1.0625rem; line-height: 1.1; text-decoration: none; color: var(--fg, var(--ink)); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 12px; background: var(--bg, var(--yellow)); box-shadow: inset 0 0 0 2px var(--line, transparent); transform: skewX(var(--lean)); transition: transform 0.45s var(--snap), background-color 0.25s, box-shadow 0.25s; }
+.btn .go { transition: transform 0.45s var(--snap); }
+@media (hover: hover) { .btn:hover::before { transform: skewX(0deg) scale(1.02, 1.06); } .btn:hover .go { transform: translateX(4px); } }
+.btn:active::before { transform: skewX(0deg) scale(0.98, 0.95); transition-duration: 0.1s; }
+.btn:focus-visible { outline: none; }
+.btn:focus-visible::before { outline: 3px solid var(--focus, #0a7c8f); outline-offset: 4px; }
+@media (forced-colors: active) { button, .btn { border: 2px solid; border-radius: 12px; } }
+.btn.ink { --bg: var(--ink); --fg: var(--mint); }
+.btn.mint { --bg: var(--mint); --fg: var(--ink); }
+.btn.line { --bg: transparent; --line: currentColor; --fg: currentColor; }
+.btn.small { min-height: 44px; padding: 0 1.5em; font-size: 0.9375rem; }
+.btn.small::before { border-radius: 9px; }
+
+.link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 38%, transparent); transition: text-decoration-color 0.2s; }
+.link:hover { text-decoration-color: currentColor; }
+/* a thumb needs more to aim at than a line of text. Nothing moves */
+@media (pointer: coarse) { .link { padding-block: 12px; margin-block: -12px; } small .link { padding-block: 2px; margin-block: -2px; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }

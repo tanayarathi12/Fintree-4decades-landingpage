@@ -1,0 +1,56 @@
+.scene { position: relative; z-index: 2; height: 210vh; color: var(--ink); }
+.stop { position: absolute; inset: 0; pointer-events: none; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; display: flex; flex-direction: column; }
+.head { position: relative; flex: 1; display: grid; align-items: end; padding: clamp(66px, 10svh, 120px) var(--gutter) clamp(14px, 3svh, 36px); }
+.head > * { grid-area: 1 / 1; }
+.head :global(.fit) { width: min(100%, 158svh); line-height: 0.94; }
+/* two settings of the same headline: two long lines, or four short ones */
+.head .narrow { display: none; }
+.better { font-weight: 800; font-stretch: 112%; font-size: var(--head); line-height: 0.94; letter-spacing: -0.014em; text-wrap: balance; }
+
+/* each row is exactly as big as its shelf when it stands up; the 3D goes where these boxes are */
+.rows { container-type: inline-size; width: min(100% - 2 * var(--gutter), 204svh); margin: 0 var(--gutter) clamp(30px, 13svh, 170px); }
+.rows li { position: relative; aspect-ratio: var(--wide); font-weight: 800; font-size: 3.5cqw; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.rows li + li { margin-top: calc(100cqw / var(--wide) * 0.52); }
+.old { position: absolute; left: 0; bottom: 0.36em; font-stretch: 112%; transform-origin: 0 50%; opacity: 0; transition: opacity 0.3s; }
+.scene[data-there='true'] .old { opacity: var(--o, 1); }
+.now { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; gap: 3vw; padding: 0 3cqw 0 3.4cqw; color: var(--t, var(--ink)); clip-path: polygon(110% 0, 110% 0, 110% 100%, 110% 100%); transition: opacity 0.22s; }
+:global(html.world-on:not(.still)) .scene[data-gone='true'] .now { opacity: 0; }
+.now strong { font-weight: 800; font-stretch: 118%; }
+.now em { font-style: normal; font-size: clamp(1rem, 1.6vw, 1.5rem); font-weight: 560; letter-spacing: -0.008em; }
+.rows li:nth-child(1) { --c: var(--ink); --t: var(--mint); }
+.rows li:nth-child(2) { --c: var(--yellow); }
+.rows li:nth-child(3) { --c: var(--sage); }
+.rows li:nth-child(4) { --c: var(--cyan); }
+/* the same shelves and bars in plain css, for when there is no 3D to draw them */
+.now::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 8px; background: var(--c); transform: skewX(var(--lean)); margin: 0 calc(50cqw / var(--wide) * 0.344); }
+.rows li::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: var(--ink); }
+:global(html.world-on:not(.still)) .now::before, :global(html.world-on:not(.still)) .rows li::after { display: none; }
+
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .scene { height: 200vh; }
+  .head { padding: clamp(60px, 9svh, 112px) var(--gutter) clamp(12px, 2.4svh, 30px); }
+  .head .wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .head .narrow { display: block; width: min(66%, 29svh); }
+  .better { font-size: min(11vw, 6.4svh); font-stretch: 100%; line-height: 0.94; }
+  .rows { width: min(100% - 2 * var(--gutter), 54svh); margin-bottom: clamp(26px, 5svh, 60px); }
+  .rows li { aspect-ratio: var(--tall); font-size: 7.4cqw; }
+  .rows li + li { margin-top: calc(100cqw / var(--tall) * 0.3); }
+  .old { bottom: 0.5em; }
+  .now { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.24em; padding: 0 5cqw 0 9cqw; }
+  .now strong { font-stretch: 110%; }
+  .now em { font-size: max(0.8125rem, 4cqw); }
+  .now::before { margin: 0 calc(50cqw / var(--tall) * 0.344); }
+}
+
+/* motion off, or no scripts: old and new side by side */
+:global(html.still) .scene, :global(html:not(.js)) .scene { height: auto; background: var(--mint); padding-bottom: 40px; }
+:global(html.still) .stage, :global(html:not(.js)) .stage { position: static; height: auto; }
+:global(html.still) .head > *, :global(html:not(.js)) .head > * { grid-area: auto; }
+:global(html.still) .better, :global(html:not(.js)) .better { margin-top: 0.7em; }
+:global(html.still) .rows, :global(html:not(.js)) .rows { width: auto; }
+:global(html.still) .rows li, :global(html:not(.js)) .rows li { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 24px; margin-top: 0; padding: 12px 0; font-size: clamp(1.125rem, 2.6vw, 2.25rem); white-space: normal; }
+:global(html.still) .old, :global(html:not(.js)) .old, :global(html.world-off) .old { opacity: var(--o, 1); }
+:global(html.still) .old, :global(html:not(.js)) .old { position: static; opacity: 1; font-stretch: 100%; }
+:global(html.still) .now, :global(html:not(.js)) .now { position: relative; clip-path: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.3em; padding: 18px 40px; }
+:global(html.still) .now::before, :global(html:not(.js)) .now::before { display: block; margin: 0 12px; }

@@ -1,0 +1,43 @@
+/* its yellow lies under the 3D and its words above it */
+.demo { position: relative; height: 145vh; color: var(--ink); }
+.stop { position: absolute; inset: 0; z-index: 0; background: var(--yellow); pointer-events: none; }
+.stage { position: sticky; z-index: 2; top: 0; height: 100vh; height: 100svh; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5vw; padding: 0 var(--gutter); }
+.copy { width: min(100%, 60svh); }
+.copy :global(.fit) { line-height: 0.95; }
+.lead { margin-top: 1.4em; max-width: 25em; font-size: clamp(1.0625rem, 1.45vw, 1.375rem); line-height: 1.38; font-weight: 500; text-wrap: pretty; }
+.cta { margin: 28px 0 0 6.5px; }
+
+.year { margin: 0; width: min(47vw, 92svh); }
+.board { position: relative; aspect-ratio: var(--ratio); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.year figcaption { margin-top: 18px; font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); font-weight: 560; }
+:global(html.world-on:not(.still)) .year figcaption { opacity: 0; transition: opacity 0.2s; }
+:global(html.world-on:not(.still)) .demo[data-up='true'] figcaption { opacity: 1; }
+/* the week being shown, on a slab of its own just above its price */
+.tag { position: absolute; left: 0; top: 0; margin: -46px 0 0 6px; padding: 7px 14px; isolation: isolate; font-size: clamp(0.875rem, 1.15vw, 1.0625rem); font-weight: 560; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.demo[data-up='true'] .tag { opacity: 1; }
+.tag::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: var(--mint); transform: skewX(var(--lean)); }
+.tag b { margin-right: 0.4em; font-weight: 760; }
+:global(html:not(.world-on)) .tag, :global(html.still) .tag, :global(html:not(.world-on)) .play, :global(html.still) .play { display: none; }
+
+.flat { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 1px; margin: 0 calc(12.9% + 0px); padding: 8px 8px 0; border-radius: 12px; background: var(--ink); transform: skewX(var(--lean)); overflow: hidden; }
+.flat i { flex: 1; height: var(--h); border-radius: 2px 2px 0 0; background: var(--mint); }
+.flat i:last-child { background: var(--cyan); }
+:global(html.world-on:not(.still)) .flat { display: none; }
+
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .demo { height: 135vh; }
+  .stage { grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(26px, 5svh, 60px); padding: clamp(56px, 8svh, 90px) var(--gutter) clamp(20px, 3svh, 40px); }
+  .copy { width: auto; }
+  .copy :global(.fit) { width: min(76%, 38svh); }
+  .lead { margin-top: 0.8em; }
+  .cta { margin-top: 18px; }
+  .year { width: min(100%, 56svh); }
+  .year figcaption { margin-top: 12px; }
+  @media (max-width: 379px) { .year .play { display: none; } }
+  .tag { margin-top: -38px; padding: 5px 11px; }
+}
+
+/* motion off, or no scripts: the section is simply yellow */
+:global(html.still) .stop, :global(html:not(.js)) .stop { display: none; }
+:global(html.still) .demo, :global(html:not(.js)) .demo { height: auto; background: var(--yellow); }
+:global(html.still) .stage, :global(html:not(.js)) .stage { position: static; height: auto; padding-block: clamp(80px, 14svh, 130px); }

@@ -1,0 +1,89 @@
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 540px; }
+.stop { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+
+.top { position: relative; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 4vw; padding: clamp(92px, 14svh, 164px) var(--gutter) 0; pointer-events: none; }
+.top a { pointer-events: auto; }
+.words { --cap: 100vw; flex: none; width: min(54.5vw, 100svh); }
+.words .narrow { display: none; }
+.words :global(.fit) { line-height: 1; }
+.wide > span, .narrow > span { animation: stretch 1.05s var(--snap) both; }
+.wide > span:nth-child(2), .narrow > span:nth-child(2) { animation-delay: 0.06s; }
+.narrow > span:nth-child(3) { animation-delay: 0.12s; }
+.narrow > span:nth-child(4) { animation-delay: 0.18s; }
+@keyframes stretch { from { font-stretch: 62%; } }
+
+/* one slab lands exactly where it fits */
+.fits { position: relative; isolation: isolate; font-weight: inherit; }
+.fits::before { content: ''; position: absolute; z-index: -1; inset: 0.09em -0.085em 0.02em -0.07em; border-radius: 0.09em; background: var(--yellow); transform: skewX(var(--lean)); animation: land 0.75s 0.35s both; }
+@keyframes land {
+  0% { transform: translateY(-105vh) rotate(-46deg) skewX(var(--lean)); animation-timing-function: var(--fall); }
+  62% { transform: translateY(0) rotate(5deg) skewX(var(--lean)); animation-timing-function: ease-out; }
+  78% { transform: translateY(-0.07em) rotate(-2deg) skewX(var(--lean)); animation-timing-function: ease-in; }
+  100% { transform: skewX(var(--lean)); }
+}
+.fall { display: inline-block; }
+.narrow .fall i:last-child { margin-right: 0.07em; }
+.fall i { display: inline-block; font-style: normal; transform-origin: 40% 88%; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+/* they stand straight until the slabs have landed, then tip over where everyone can see it */
+:global(html.js:not(.world-on):not(.world-off):not(.still)) .fall i { transform: none; }
+:global(html.world-on:not(.still)) .fall i, :global(html.world-off:not(.still)) .fall i { animation: tip 0.7s calc(1.75s + var(--i) * 0.07s) var(--snap) backwards; }
+@keyframes tip { from { transform: none; } 45% { transform: translate(var(--x), calc(var(--y) * 1.35)) rotate(calc(var(--r) * 1.35)); } }
+
+/* its first line stands level with the top of the headline's capitals */
+.side { flex: 0 1 440px; padding-top: 0.09em; }
+.side p { font-size: clamp(1.0625rem, 1.4vw, 1.3125rem); line-height: 1.36; font-weight: 490; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: clamp(14px, 2.2svh, 22px); }
+.side .facts { margin-top: clamp(12px, 1.8svh, 18px); font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); font-weight: 660; }
+/* the room for its lean belongs to the button, so a link that wraps under it still starts on the margin */
+.actions :global(.btn) { min-height: 54px; margin-left: 5.9px; padding: 0 1.6em; }
+.actions :global(.link) { font-weight: 620; white-space: nowrap; }
+
+/* the cards are in the canvas; these are the links that lie over them. The canvas stays on the screen while the
+   hero starts to scroll away, so this layer reaches past the hero's own end */
+.cards { position: absolute; inset: 0 0 auto; height: 160vh; z-index: 3; overflow: clip; pointer-events: none; }
+.cards a { position: absolute; left: 0; top: 0; visibility: hidden; color: var(--ink); text-decoration: none; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.cards a[data-up='true'] { z-index: 2; }
+.reach { position: absolute; left: 0; top: 0; pointer-events: none; }
+.cards a[data-up='true'] .reach { pointer-events: auto; }
+.cards a:focus-visible { outline: none; }
+.cards a:focus-visible .reach { outline: 3px solid var(--focus, #0a7c8f); outline-offset: 4px; border-radius: 14px; }
+.flat { display: none; }
+
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .top { display: block; padding-top: clamp(70px, 11svh, 128px); }
+  .hero[data-up='true'] .top { z-index: 0; }
+  .words { width: min(88%, 46svh); }
+  .words .wide { display: none; }
+  .words .narrow { display: block; line-height: 0.96; }
+  .side { padding-top: clamp(8px, 1.6svh, 20px); }
+  .side p { font-size: clamp(1.0625rem, 4.4vw, 1.4375rem); line-height: 1.32; max-width: 27em; }
+  .side .facts { margin-top: 10px; font-size: 0.9375rem; transition: opacity 0.2s; }
+  .hero[data-up='true'] .side .facts { opacity: 0; }
+  .actions { gap: 10px 13px; margin-top: 13px; }
+  .actions :global(.btn) { min-height: 52px; padding: 0 1em; font-size: 0.9688rem; }
+  .actions :global(.btn) svg { display: none; }
+  .actions :global(.link) { font-size: 0.9375rem; }
+}
+
+/* without the 3D, the same four cards in plain css */
+:global(.world-off) .cards { overflow: visible; height: auto; z-index: 2; inset: auto var(--gutter) 5svh; display: grid; grid-template-columns: repeat(4, minmax(0, 200px)); justify-content: center; gap: clamp(10px, 3vw, 44px); perspective: 1100px; }
+:global(.world-off) .cards a { position: relative; width: auto !important; height: auto !important; transform: none !important; visibility: visible !important; aspect-ratio: 5.2 / 7.3; }
+:global(.world-off) .reach { display: none; }
+:global(.world-off) .flat { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transform: rotateX(52deg); transition: transform 0.6s var(--snap); }
+:global(.world-off) .cards a[data-up='true'] .flat { transform: translateY(-8%) rotateX(-180deg); }
+.back, .face { position: absolute; inset: 0; border-radius: 9%; border: max(4px, 0.5vw) solid #fbfff8; box-shadow: 0 0 0 1.5px rgb(14 14 14 / 0.25); backface-visibility: hidden; }
+.back { display: flex; flex-direction: column; background: var(--ink); color: var(--mint); }
+.back svg { width: 34%; margin: 11% 0 0 9%; }
+.back strong { margin: 12% 3% 0; padding: 9% 6%; border-radius: 4px; background: var(--c); color: var(--ink); font-size: clamp(0.6875rem, 1.9vw, 1.5rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.022em; }
+.face { display: flex; flex-direction: column; gap: 8%; padding: 12% 10%; background: var(--c); transform: rotateX(180deg); }
+.face strong { font-size: clamp(0.8125rem, 2vw, 1.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.face em { font-style: normal; font-size: clamp(0.6875rem, 1.1vw, 0.9375rem); line-height: 1.3; }
+.face b { margin-top: auto; font-size: clamp(0.75rem, 1.1vw, 0.9375rem); }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) { .face em { display: none; } }
+
+/* very short windows: the words take the width they need and the cards simply follow */
+:global(html.low) .hero { height: auto; min-height: 0; padding-bottom: 40px; }
+:global(html.low) .words { width: 47vw; }
+:global(html.low) .side { min-width: 0; }
+:global(html.low) .cards { position: static; height: auto; margin: 34px var(--gutter) 0; }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) { :global(html.low) .words { width: min(88%, 480px); } }

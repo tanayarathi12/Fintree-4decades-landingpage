@@ -1,0 +1,39 @@
+/* the footer slides over the end of this scene instead of pushing it up, so the last picture stays whole */
+.end { position: relative; height: calc(115vh + var(--foot)); color: var(--ink); }
+/* it ends early by the height of a browser bar that can slide away, or the 3D would make the page longer than its footer */
+.stop { position: absolute; inset: 0 0 calc(100lvh - 100svh); pointer-events: none; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: clip; z-index: 2; }
+/* the last word may be a little louder */
+.copy { --cap: min(5.2vw, 9.3svh); position: absolute; left: var(--gutter); top: calc((100% - var(--foot)) / 2 + 2svh); translate: 0 -50%; width: min(42vw, 78svh); }
+.lead { margin-top: 1.1em; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.34; font-weight: 500; max-width: 25em; text-wrap: pretty; }
+.you, .terms { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.35; font-weight: 700; }
+.you { margin-top: 0.9em; }
+.terms { margin-top: 0.9em; }
+.you + .terms { margin-top: 0.15em; font-weight: 500; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin: clamp(18px, 3.4svh, 34px) 0 0; }
+.act :global(.btn) { min-height: 64px; margin-left: 7.6px; padding: 0 1.8em; font-size: 1.125rem; }
+.act :global(.link) { font-size: 1.0625rem; font-weight: 640; }
+.flat { display: none; position: absolute; right: 7vw; top: 14%; width: min(36vw, 62svh); }
+:global(html.world-off) .flat, :global(html:not(.js)) .flat { display: block; }
+/* low windows: just above the footer, so the header doesn't cover the headline when it comes back */
+@media (max-height: 640px) and (min-width: 1080.02px) {
+  .copy { --cap: min(5.2vw, 7.5svh); top: auto; bottom: max(calc(var(--foot) + 8px), 5svh); translate: none; }
+}
+/* lower still, the visitor's own line takes the place of the price, which has had its section */
+@media (max-height: 600px) and (min-width: 1080.02px) { .you + .terms { display: none; } }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .end { height: 100svh; min-height: 600px; }
+  .stage { position: relative; min-height: 600px; }
+  .copy { --cap: 100vw; top: clamp(62px, 9.4svh, 112px); translate: none; right: var(--gutter); width: auto; }
+  .copy :global(.fit) { width: min(100%, 46svh); }
+  .lead { margin-top: 0.7em; font-size: clamp(1.0625rem, 4.4vw, 1.375rem); }
+  .you, .terms { margin-top: 0.6em; font-size: 1rem; }
+  .act { gap: 10px 20px; margin-top: 18px; }
+  .act :global(.btn) { min-height: 54px; margin-left: 5.9px; padding: 0 1.15em; font-size: 1rem; }
+  .act :global(.btn) svg { display: none; }
+  .flat { right: auto; left: 22vw; top: auto; bottom: 8svh; width: 52vw; }
+}
+
+/* motion off, or no scripts */
+:global(html.still) .end, :global(html:not(.js)) .end { height: auto; }
+:global(html.still) .stage, :global(html:not(.js)) .stage { position: relative; }

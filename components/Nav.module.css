@@ -1,0 +1,42 @@
+.skip { position: fixed; z-index: 30; left: 16px; top: -80px; padding: 14px 20px; border-radius: 10px; background: var(--ink); color: var(--mint); font-weight: 650; }
+.skip:focus { top: 12px; }
+.bar { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: 28px; padding: clamp(14px, 2.4svh, 24px) var(--gutter); color: var(--ink); isolation: isolate; transition: transform 0.5s var(--snap), color 0.3s, padding 0.3s; pointer-events: none; }
+/* once it is over other things, it stands on its own ground */
+.bar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--mint); border-bottom: 2.5px solid var(--ink); opacity: 0; transition: opacity 0.2s, background-color 0.3s; }
+.bar[data-solid='true'] { padding-block: 10px; }
+.bar[data-solid='true']::before { opacity: 1; }
+.bar[data-on='dark']::before { background: var(--ink); border-color: rgb(249 255 246 / 0.24); }
+.bar > * { pointer-events: auto; }
+.bar[data-on='dark'] { color: var(--mint); --focus: var(--yellow); }
+/* it stays for a keyboard, not for a finger that has just closed the menu */
+.bar[data-hidden='true']:not(:has(:focus-visible)) { transform: translateY(-110%); }
+.home { margin-right: auto; text-decoration: none; font-size: 1rem; }
+.home svg { width: 46px; height: auto; }
+.links { display: flex; align-items: center; gap: clamp(16px, 1.9vw, 30px); font-size: 0.9375rem; font-weight: 560; }
+.links a { text-decoration: none; padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 2px no-repeat; transition: background-size 0.4s var(--snap); }
+.links a:hover { background-size: 100% 2px; }
+/* its lean stays inside the page margin */
+.join { margin-right: 5px; }
+.menu { display: none; width: 48px; height: 48px; margin-right: -10px; place-content: center; gap: 7px; }
+.menu i { display: block; width: 26px; height: 3px; border-radius: 2px; background: currentColor; }
+
+.sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: clamp(14px, 2.4svh, 24px) var(--gutter) 34px; border: 0; background: var(--ink); color: var(--mint); --focus: var(--yellow); overflow-y: auto; }
+.sheet[open] { display: flex; flex-direction: column; gap: 26px; animation: wipe 0.6s var(--snap); }
+@keyframes wipe { from { clip-path: polygon(150% 0, 150% 0, 110% 100%, 110% 100%); } to { clip-path: polygon(-50% 0, 150% 0, 150% 100%, -50% 100%); } }
+.sheetTop { display: flex; justify-content: space-between; align-items: center; }
+.sheetTop svg { width: 46px; }
+.close { position: relative; width: 48px; height: 48px; margin-right: -10px; }
+.close i { position: absolute; left: 10px; top: 23px; width: 28px; height: 3px; border-radius: 2px; background: currentColor; transform: rotate(45deg); }
+.close i + i { transform: rotate(-45deg); }
+.sheet nav { display: grid; }
+.sheet nav a { padding: 7px 0; font-size: clamp(2rem, 10vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.028em; text-decoration: none; }
+.sheet .lesser { margin-top: auto; grid-template-columns: 1fr 1fr; }
+.sheet .lesser a { font-size: 1.125rem; font-weight: 600; letter-spacing: 0; padding: 11px 0; }
+.sheet > :global(.btn) { margin: 0 9px; }
+
+@media (max-width: 1080px) { .links { display: none; } .menu { display: grid; } .bar { gap: 14px; } }
+@media (max-width: 420px) { .home svg { width: 40px; } .home { font-size: 0.9375rem; } }
+
+/* a fixed header would cover half of a very short window */
+:global(html.low) .bar { position: absolute; transform: none !important; }
+:global(html.low) .bar::before { opacity: 0 !important; }

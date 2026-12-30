@@ -1,0 +1,66 @@
+.backed { position: relative; color: var(--mint); }
+
+/* the lecture hall: seats across the top, then what they stand for, the founder and who he is, all on one floor */
+.hall { position: relative; z-index: 2; overflow: clip; }
+.grid { display: grid; grid-template: 'seats seats seats' minmax(0, 1fr) 'claim fig founder' auto / minmax(0, 1fr) min(29vw, 52svh) minmax(0, 1fr); column-gap: clamp(24px, 3.2vw, 64px); min-height: 100svh; padding: 0 var(--gutter); }
+.stop { grid-area: seats; height: 0; }
+.seats { grid-area: seats; margin: clamp(44px, 8svh, 84px) 0 clamp(18px, 3.4svh, 34px); min-height: 34svh; }
+.fig { position: relative; grid-row: 1 / 3; grid-column: 2; align-self: end; margin: 0 -4%; }
+.slab { position: absolute; inset: 9% 13% 0 13%; border-radius: 18px 18px 0 0; background: var(--sage); transform: skewX(-13deg); transform-origin: 50% 100%; }
+/* shoulders are cut along the slab's own lean; the head stands clear of it */
+.fig img { position: relative; width: 100%; height: auto; clip-path: polygon(0 0, 100% 0, 100% 46%, 97.7% 58%, 87% 100%, 13% 100%, 24.4% 55%, 16% 40%); }
+.claim, .founder { padding-bottom: clamp(36px, 6.4svh, 64px); }
+.claim { grid-area: claim; }
+.founder { grid-area: founder; }
+.count { --cap: 100vw; color: var(--yellow); }
+.lead { margin-top: 0.7em; font-size: clamp(1.125rem, 1.62vw, 1.625rem); line-height: 1.24; font-weight: 580; letter-spacing: -0.012em; text-wrap: pretty; }
+.note { margin-top: 0.9em; font-size: clamp(1rem, 1.16vw, 1.125rem); }
+.founder h3 { font-size: clamp(1.125rem, 1.4vw, 1.3125rem); font-weight: 720; }
+.founder p { margin-top: 0.4em; font-size: clamp(1rem, 1.16vw, 1.125rem); line-height: 1.46; text-wrap: pretty; }
+.founder ul { display: flex; flex-wrap: wrap; gap: 8px 11px; margin: 16px 0 0 6px; }
+.founder li { position: relative; isolation: isolate; padding: 7px 13px; color: var(--ink); font-size: 0.875rem; font-weight: 640; line-height: 1.2; }
+.founder li::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 7px; background: var(--sage); transform: skewX(var(--lean)); }
+
+.say { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 100vh; min-height: 100lvh; padding: clamp(64px, 10svh, 112px) var(--gutter); background: var(--deep); border-top: 2px solid rgb(249 255 246 / 0.16); overflow: clip; }
+.sayTitle { font-size: var(--head); font-weight: 800; font-stretch: 112%; text-wrap: balance; line-height: 0.95; letter-spacing: -0.014em; }
+/* three cards, names on one line whatever the length of the quote */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.68vw, 32px); margin-top: clamp(28px, 6svh, 60px); }
+.quotes figure { display: flex; flex-direction: column; margin: 0; padding: clamp(20px, 2.3vw, 44px); border-radius: clamp(16px, 1.5vw, 26px); background: var(--mint); color: var(--ink); }
+.quotes figure::before { content: ''; width: 15px; height: 30px; margin: 0 0 20px 5px; border-radius: 4px; background: var(--c); box-shadow: 21px 0 0 0 var(--c); transform: skewX(var(--lean)); }
+.quotes figure:nth-child(1) { --c: var(--yellow); }
+.quotes figure:nth-child(2) { --c: var(--sage); }
+.quotes figure:nth-child(3) { --c: var(--cyan); }
+.quotes p { font-size: clamp(1.0625rem, min(1.68vw, 3svh), 1.75rem); line-height: 1.34; font-weight: 540; letter-spacing: -0.008em; text-wrap: pretty; }
+.quotes figcaption { margin-top: auto; padding-top: 1.5em; font-size: clamp(1rem, 1.2vw, 1.125rem); font-weight: 740; }
+@media (min-aspect-ratio: 9/10) and (min-width: 700.02px) {
+  :global(.js:not(.still)) .quotes figure { transform: translateY(60svh) rotate(calc((1 - var(--i)) * -9deg)); transition: transform 1s calc(var(--i) * 0.1s) var(--snap); }
+  :global(.js:not(.still)) :global(.seen) .quotes figure { transform: none; }
+}
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  /* on phones: what they stand for, the hall with him in front of it, then who he is, below the desk's edge */
+  .grid { grid-template: 'claim' auto 'seats' 58svh 'founder' auto / minmax(0, 1fr); min-height: 0; }
+  .claim { padding: clamp(64px, 9svh, 100px) 0 0; }
+  .stop { margin-top: -6svh; }
+  .seats { margin: 4svh 0 15svh; min-height: 0; }
+  .fig { grid-area: seats; justify-self: center; margin: 0; width: min(66%, 34svh); }
+  .founder { margin: 0 calc(-1 * var(--gutter)); padding: 28px var(--gutter) 40px; border-top: 2px solid rgb(249 255 246 / 0.16); background: var(--deep); }
+  /* that and the reviews together still fill the tallest phone, so the 3D changes scene behind them */
+  .say { min-height: calc(100lvh - 270px); }
+  @media (min-width: 560px) { .say { min-height: calc(100lvh - 180px); } }
+  .quotes { display: flex; gap: 12px; margin: 26px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .quotes::-webkit-scrollbar { display: none; }
+  .quotes figure { flex: 0 0 min(calc(100vw - 2 * var(--gutter) - 26px), 420px); padding: 22px 20px; border-radius: 18px; scroll-snap-align: center; }
+  .sayTitle { font-size: min(11vw, 7svh); font-stretch: 100%; }
+}
+
+/* no 3D: no empty hall, and no line about slabs that aren't there */
+:global(html.still) .hall, :global(html:not(.js)) .hall { background: var(--deep); }
+:global(html.world-off) .note, :global(html.still) .note, :global(html:not(.js)) .note { display: none; }
+:global(html.world-off) .grid, :global(html.still) .grid, :global(html:not(.js)) .grid { min-height: 0; padding-top: clamp(64px, 10svh, 110px); }
+:global(html.world-off) .seats, :global(html.still) .seats, :global(html:not(.js)) .seats { margin: 0; min-height: 0; }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  :global(html.world-off) .grid, :global(html.still) .grid, :global(html:not(.js)) .grid { grid-template-rows: auto auto auto; padding-top: 0; }
+  :global(html.world-off) .fig, :global(html.still) .fig, :global(html:not(.js)) .fig { margin-top: 40px; }
+}
+/* without the 3D nothing has to be hidden behind the reviews either */
+:global(html.world-off) .say, :global(html.still) .say, :global(html:not(.js)) .say { min-height: 0; }

@@ -1,0 +1,8 @@
+/* a stretch of the page as long as the scene it belongs to; the canvas sticks to it */
+/* never the browser's scroll anchor: it moves, and a reload would then come back to the wrong place */
+.track { position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; overflow-anchor: none; }
+.canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100lvh; opacity: 0; transition: opacity 0.5s ease; }
+:global(.world-on) .canvas { opacity: 1; }
+:global(.world-off) .track { display: none; }
+.small { position: absolute; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; }
+@media (forced-colors: active) { .track { display: none; } }

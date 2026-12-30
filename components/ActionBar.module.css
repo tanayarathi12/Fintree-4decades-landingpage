@@ -1,0 +1,11 @@
+.bar { display: none; }
+@media (max-aspect-ratio: 9/10) and (max-width: 900px), (max-width: 700px) {
+  .bar { position: fixed; z-index: 15; left: 18px; right: 18px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 8px 14px 8px 24px; color: var(--mint); transition: transform 0.55s var(--snap), visibility 0s; }
+  .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 14px; background: var(--ink); box-shadow: 0 0 0 1.5px rgb(249 255 246 / 0.22), 0 10px 26px rgb(5 14 11 / 0.35); transform: skewX(-9deg); }
+  .bar[data-mode='off'] { transform: translateY(160%); visibility: hidden; transition: transform 0.35s ease-in, visibility 0s 0.35s; }
+  .bar p { font-size: 0.875rem; line-height: 1.2; }
+  .bar strong { display: block; font-size: 1.0625rem; font-weight: 760; }
+  .bar a { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 44px; padding: 0 20px; color: var(--ink); font-weight: 700; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
+  .bar a::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 9px; background: var(--yellow); transform: skewX(-9deg); }
+}
+:global(html.low) .bar { display: none; }

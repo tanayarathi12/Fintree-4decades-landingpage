@@ -1,0 +1,48 @@
+.advisors { position: relative; z-index: 3; background: var(--mint); overflow: clip; }
+/* on the shared five columns: one for each card, one for the words */
+.grid { padding: clamp(76px, 12svh, 128px) var(--gutter) clamp(64px, 11svh, 116px); }
+.title { grid-column: 1 / 5; align-self: last baseline; }
+.title :global(span) { line-height: 1; }
+.lead { grid-column: 5; align-self: last baseline; font-size: clamp(1rem, 1.18vw, 1.1875rem); line-height: 1.38; font-weight: 490; text-wrap: pretty; }
+
+.line { overflow-anchor: none; grid-column: 1 / 5; align-self: start; display: grid; grid-template-columns: subgrid; margin-top: clamp(30px, 5.4svh, 56px); }
+.line button { container-type: inline-size; aspect-ratio: 5.2 / 7.3; border-radius: 9.6%/6.8%; text-align: left; -webkit-tap-highlight-color: transparent; }
+.print { position: relative; display: block; width: 100%; height: 100%; padding: 4cqw; border-radius: 9.6cqw; background: #fbfff8; box-shadow: 0 0 0 1px rgb(14 14 14 / 0.14), 0 6px 14px rgb(11 21 18 / 0.12); transition: box-shadow 0.5s var(--snap), transform 0.5s var(--snap); }
+.face { position: relative; display: block; height: 100%; border-radius: 6.4cqw; background: var(--c); overflow: hidden; }
+.face::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 max(1.5px, 0.75cqw) var(--ink); }
+.words { position: relative; z-index: 2; display: block; padding: 6cqw 6cqw 0; }
+.words b { display: block; font-size: 12.2cqw; font-weight: 800; font-stretch: 106%; line-height: 0.96; letter-spacing: -0.026em; white-space: nowrap; }
+.words span { display: block; margin-top: 2.8cqw; font-size: max(6.9cqw, 12px); font-weight: 580; line-height: 1.16; white-space: nowrap; }
+@container (max-width: 175px) { .words span { font-stretch: 88%; letter-spacing: -0.01em; } }
+/* --e is one eyes-to-chin; everything about the photo is counted in it */
+.line img { --e: 31.5cqw; position: absolute; z-index: 1; height: calc(var(--h) * var(--e)); width: auto; max-width: none; left: calc(47cqw - var(--face) * var(--e)); bottom: calc((1.42 - var(--h) + var(--eyes)) * var(--e)); filter: grayscale(1) contrast(1.05); transition: filter 0.35s; pointer-events: none; }
+@media (hover: hover) { .line button:hover .print { transform: translateY(-6px); } }
+.line button[aria-selected='true'] .print { transform: translateY(-14px); box-shadow: 0 0 0 1px rgb(14 14 14 / 0.14), 0 24px 34px rgb(11 21 18 / 0.2); }
+.line button[aria-selected='true'] img { filter: none; }
+.line button:focus-visible { outline: 3px solid var(--focus, #0a7c8f); outline-offset: 5px; }
+/* dealt in, left to right. The cards move, their buttons don't, so focus always lands in the right place */
+:global(.js:not(.still)) .line button:not(:focus-visible) .print { translate: 0 60svh; rotate: calc((1.5 - var(--i)) * 5deg); }
+:global(.js:not(.still)) .line .print { transition: box-shadow 0.5s var(--snap), transform 0.5s var(--snap), translate 0.95s calc(var(--i) * 0.08s) var(--snap), rotate 0.95s calc(var(--i) * 0.08s) var(--snap); }
+:global(.js:not(.still)) :global(.seen) .line button .print { translate: none !important; rotate: none !important; }
+
+.panels { grid-column: 5; margin-top: clamp(30px, 5.4svh, 56px); }
+.panel { animation: in 0.45s var(--snap); }
+.panel::before { content: ''; display: block; height: 2.5px; margin-bottom: 14px; background: var(--ink); }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+.field { font-size: 0.9375rem; font-weight: 620; color: #3f4b46; }
+.panel h3 { margin-top: 0.12em; font-size: clamp(1.375rem, 2.1vw, 2.375rem); font-weight: 780; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
+.short { margin-top: 0.7em; font-size: clamp(1rem, 1.18vw, 1.1875rem); font-weight: 520; line-height: 1.38; text-wrap: pretty; }
+.panel details { margin: 10px 0 12px; }
+.panel summary { width: max-content; padding: 9px 0; font-weight: 640; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; list-style: none; }
+.panel summary::-webkit-details-marker { display: none; }
+.panel details[open] summary { text-decoration-color: transparent; }
+.panel details p { font-size: 1rem; line-height: 1.5; margin-top: 4px; }
+
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); padding: clamp(60px, 9svh, 100px) var(--gutter) 56px; }
+  .title, .lead, .line, .panels { grid-column: 1; }
+  .lead { margin-top: 1em; font-size: clamp(1.0625rem, 4.3vw, 1.375rem); }
+  .line { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+  .line button[aria-selected='true'] .print { transform: none; box-shadow: 0 0 0 3px var(--ink), 0 14px 22px rgb(11 21 18 / 0.16); }
+  .panels { margin-top: 28px; }
+}

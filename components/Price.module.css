@@ -1,0 +1,99 @@
+/* Everything stands on the shared five columns (.five in globals.css): the number over its four cards, and
+   the words beside both. The headline, the 3D number, the cards, the button and every line of small print start on its edges. */
+.price { position: relative; color: var(--ink); }
+/* its own ground lies under the 3D, so its words never stand on another scene's colour */
+.scene { position: relative; padding: clamp(64px, 10.4svh, 128px) 0 clamp(22px, 3svh, 40px); }
+.stop { position: absolute; inset: 0; z-index: 0; background: var(--mint); pointer-events: none; }
+:global(html.still) .stop, :global(html:not(.js)) .stop { display: none; }
+.grid { position: relative; z-index: 2; width: calc(100% - 2 * var(--gutter)); margin: 0 auto; }
+
+.title { --cap: 100vw; grid-column: 1 / -1; }
+.title :global(.fit) { line-height: 1.04; }
+.narrow { display: none !important; }
+
+/* the number's box is the number's own outline, edge to edge */
+.number { grid-column: 1 / 5; container-type: inline-size; aspect-ratio: var(--ratio); margin-top: clamp(32px, 5.6svh, 66px); position: relative; }
+.number span { display: block; font-size: calc(var(--size) * 1cqw); font-weight: 800; font-stretch: var(--stretch); line-height: 0.687; letter-spacing: -0.022em; text-indent: calc(var(--left) * 1em); white-space: nowrap; transform: translateY(0.0095em); }
+.number i { color: transparent; }
+.number::after { content: ''; position: absolute; left: var(--cx); top: var(--cy); width: var(--cw); height: var(--ch); border-radius: 0.06em; background: var(--ink); transform: skewX(var(--lean)); }
+
+.hand { grid-column: 1 / 5; display: grid; grid-template-columns: subgrid; margin-top: clamp(32px, 3.1vw, 58px); }
+.hand li { display: flex; flex-direction: column; aspect-ratio: 5.2 / 7.3; padding: 11% 10%; border: clamp(3px, 0.5vw, 8px) solid #fbfff8; border-radius: 9.6%/6.8%; background: var(--c); box-shadow: 0 0 0 1.5px rgb(14 14 14 / 0.2), 0 14px 26px rgb(11 21 18 / 0.16); }
+.hand strong { font-size: clamp(0.8125rem, 1.9vw, 2rem); font-weight: 800; font-stretch: 108%; line-height: 0.96; letter-spacing: -0.02em; }
+.hand span { margin-top: auto; font-size: clamp(0.8125rem, 1.05vw, 1.0625rem); font-weight: 560; line-height: 1.24; }
+.hand b { margin-top: 7%; font-size: clamp(0.8125rem, 1.05vw, 1.0625rem); font-weight: 760; }
+:global(html.world-on:not(.still)) .number > *, :global(html.world-on:not(.still)) .number::after, :global(html.world-on:not(.still)) .hand li { opacity: 0; }
+
+.act { grid-column: 5; grid-row: 2 / 4; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; margin-top: clamp(32px, 5.6svh, 66px); }
+.act h3 { margin-top: -0.14em; font-size: clamp(1.375rem, 2.1vw, 2.375rem); font-weight: 780; line-height: 1.06; letter-spacing: -0.022em; text-wrap: balance; }
+.act ul { margin-top: clamp(10px, 1vw, 20px); font-size: clamp(1.0625rem, 1.26vw, 1.3125rem); line-height: 1.3; font-weight: 520; }
+.act li { position: relative; padding: 0.42em 0 0.5em; }
+.act li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ink); opacity: 0.24; transform-origin: 0 0; }
+/* on a wide screen the pile lies across this corner until it gets up and becomes the number */
+@media (min-aspect-ratio: 9/10) and (min-width: 700.02px) {
+:global(html.world-on:not(.still)) .terms { opacity: 0; transition: opacity 0.2s; }
+:global(html.world-on:not(.still)) .terms li::before { transform: scaleX(0); }
+:global(html.world-on:not(.still)) [data-on='true'] .terms { opacity: 1; transition: opacity 0.5s 0.9s; }
+:global(html.world-on:not(.still)) [data-on='true'] .terms li::before { transform: none; transition: transform 0.9s 1.05s var(--snap); }
+:global(html.world-on:not(.still)) [data-on='true'] .terms li:nth-child(2)::before { transition-delay: 1.15s; }
+:global(html.world-on:not(.still)) [data-on='true'] .terms li:nth-child(3)::before { transition-delay: 1.25s; }
+}
+.act small { display: block; margin-top: 14px; font-size: clamp(0.9375rem, 1.08vw, 1.0625rem); line-height: 1.4; text-wrap: pretty; }
+/* a leaning button is wider than its box by its lean, so it is set in by that much to meet both edges */
+.act :global(.btn) { --tall: clamp(60px, 5vw, 80px); min-height: var(--tall); margin: 0 calc(var(--tall) * 0.172 - 3.4px); padding: 0 0.6em; display: flex; font-size: clamp(1.0625rem, 1.3vw, 1.3125rem); }
+
+/* the shadow of a lifted card melts into the next block instead of stopping at its edge */
+.small::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 22px; background: linear-gradient(rgb(249 255 246 / 0), var(--mint)); pointer-events: none; }
+.small { position: relative; z-index: 3; background: var(--mint); padding: clamp(34px, 6svh, 68px) 0 clamp(56px, 9svh, 104px); }
+.small h3 { padding-bottom: 14px; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); font-weight: 780; line-height: 1.2; letter-spacing: -0.012em; }
+.small .grid { grid-template-rows: auto repeat(3, auto); }
+.get { grid-column: 1 / 3; grid-row: 1; }
+.know { grid-column: 3 / -1; grid-row: 1; }
+.gets, .knows { display: grid; grid-row: 2 / 5; grid-template-rows: subgrid; }
+.gets { grid-column: 1 / 3; }
+.knows { grid-column: 3 / -1; grid-template-columns: subgrid; grid-auto-flow: column; }
+.small li { position: relative; padding: 15px 0 19px; font-size: clamp(1rem, 1.2vw, 1.1875rem); line-height: 1.38; font-weight: 490; text-wrap: pretty; }
+.gets li { font-weight: 680; }
+.knows li:nth-child(-n + 3) { grid-column: 1 / 3; }
+.knows li:nth-child(n + 4) { grid-column: 3; }
+.small li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ink); transform-origin: 0 0; }
+.knows li::before { opacity: 0.24; }
+:global(.js:not(.still)) .small li::before { transform: scaleX(0); transition: transform 0.9s var(--snap); }
+:global(.js:not(.still)) .small :global(.seen) li::before { transform: none; }
+.small li:nth-child(3n + 2)::before { transition-delay: 0.08s; }
+.small li:nth-child(3n)::before { transition-delay: 0.16s; }
+
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .scene { padding: clamp(70px, 10.4svh, 128px) 0 clamp(18px, 3.4svh, 44px); }
+  .grid { --g: clamp(7px, 2vw, 18px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); }
+  .wide { display: none !important; }
+  .narrow { display: block !important; }
+  .title :global(.fit) { line-height: 0.93; }
+  .number { grid-column: 1 / -1; aspect-ratio: var(--ratio-t); margin-top: clamp(28px, 5.4svh, 72px); }
+  .number span { font-size: calc(var(--size-t) * 1cqw); font-stretch: var(--stretch-t); text-indent: calc(var(--left-t) * 1em); }
+  .number::after { left: var(--cx-t); top: var(--cy-t); width: var(--cw-t); height: var(--ch-t); }
+  .hand { grid-column: 1 / -1; margin-top: clamp(22px, 6.4vw, 54px); }
+  .hand li { padding: 9% 8%; }
+  .hand strong { font-size: 3.5vw; font-stretch: 86%; }
+  .hand span { display: none; }
+  .hand b { margin-top: auto; font-size: 2.9vw; }
+  .act { grid-column: 1 / -1; grid-row: auto; gap: 16px; margin-top: clamp(16px, 3.2svh, 40px); }
+  .act h3 { margin: 0; font-size: clamp(1.25rem, 5.7vw, 2.375rem); }
+  .act ul { display: flex; flex-wrap: wrap; gap: 0 0.7em; margin-top: 0.35em; font-size: clamp(0.8125rem, 3.8vw, 1.375rem); }
+  .act li { padding: 0; }
+  .act li span, .act .wideOnly { display: none; }
+  .act li + li { padding-left: 0.8em; }
+  .act li::before { display: none; }
+  .act li + li::before { display: block; left: 0; right: auto; top: 0.3em; width: 0.36em; height: 0.72em; border-radius: 2px; opacity: 1; transform: skewX(var(--lean)) !important; }
+  .act :global(.btn) { --tall: 60px; }
+  .small { padding-top: 34px; }
+  .small .grid { grid-template-rows: none; }
+  .get, .know, .gets, .knows { grid-column: 1 / -1; grid-row: auto; }
+  .gets, .knows { display: block; }
+  .know { margin-top: 34px; }
+  .small h3 { font-size: 1.375rem; }
+  .small li { padding: 13px 0 15px; font-size: 1.0625rem; }
+}
+
+/* high-contrast themes repaint the page but not the canvas, so the plain price takes over */
+@media (forced-colors: active) { :global(html.world-on:not(.still)) .number > *, :global(html.world-on:not(.still)) .hand li, :global(html.world-on:not(.still)) .terms { opacity: 1; } .number::after { display: none; } .number i { color: inherit; } }

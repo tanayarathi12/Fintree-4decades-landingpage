@@ -1,0 +1,89 @@
+.scene { position: relative; height: 385vh; color: var(--ink); }
+.stop { position: absolute; inset: 0; pointer-events: none; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; z-index: 2; }
+.intro { position: absolute; left: var(--gutter); top: 50%; translate: 0 -50%; width: min(37vw, 70svh); pointer-events: none; }
+.lead { margin-top: 1.4em; font-size: clamp(1.0625rem, 1.5vw, 1.4375rem); line-height: 1.36; font-weight: 480; max-width: 24em; text-wrap: pretty; }
+
+.names { position: absolute; inset: 0; pointer-events: none; }
+.names li { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: var(--mint); font-size: 100px; font-weight: 740; line-height: 0; letter-spacing: -0.015em; white-space: nowrap; opacity: 0; transition: opacity 0.25s; }
+.names b { display: inline-block; width: 1.05em; font-weight: 800; color: var(--yellow); }
+.names li[data-on='all'] { opacity: 1; transition: opacity 0.45s 0.15s; }
+/* on the way up they only say what is still to come */
+.names li[data-on='ahead'] { opacity: 0.42; transition: opacity 0.45s 0.15s; }
+:global(html:not(.world-on)) .names, :global(html.still) .names { display: none; }
+
+.tabs { position: absolute; left: calc(var(--gutter) - 3.4px); padding: 0 8px; top: clamp(96px, 14svh, 150px); display: flex; gap: 12px; z-index: 3; }
+.tabs button { position: relative; isolation: isolate; width: 46px; height: 40px; font-size: 1rem; font-weight: 720; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tabs button::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 8px; transform: skewX(var(--lean)); box-shadow: inset 0 0 0 2px var(--ink); transition: background-color 0.3s, box-shadow 0.3s, transform 0.45s var(--snap); }
+.tabs button[data-done='true'] { color: var(--mint); }
+.tabs button[data-done='true']::before { background: var(--ink); }
+.tabs button[aria-current='step'] { color: var(--ink); }
+.tabs button[aria-current='step']::before { background: var(--yellow); }
+@media (hover: hover) { .tabs button:hover::before { transform: skewX(0); } }
+
+.step { position: absolute; inset: clamp(156px, 22.5svh, 226px) var(--gutter) clamp(20px, 5svh, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; pointer-events: none; }
+.copy { width: min(100%, 37vw); }
+.name { font-size: clamp(1rem, 1.25vw, 1.1875rem); font-weight: 680; }
+.line { margin-top: 0.22em; font-size: var(--head-2); font-weight: 800; font-stretch: 112%; line-height: 1; letter-spacing: -0.014em; text-wrap: balance; }
+.text { max-width: 31em; margin-top: min(1.4em, 2.6svh); font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.42; text-wrap: pretty; }
+.points { max-width: 34em; margin-top: min(1.4em, 2.8svh); font-size: clamp(1rem, 1.15vw, 1.0938rem); font-weight: 540; line-height: 1.3; }
+.points li { position: relative; padding: 0.55em 0 0.55em 28px; }
+.points li::before { content: ''; position: absolute; left: 3px; top: 0.72em; width: 9px; height: 0.95em; border-radius: 3px; background: var(--ink); transform: skewX(var(--lean)); }
+
+/* each sample stands up from the step it belongs to */
+.stand { align-self: end; justify-self: end; width: min(100%, 432px); transform-origin: 50% 100%; }
+:global(.js:not(.still)) .stand { opacity: 0; transform: perspective(1300px) translateY(30px) rotateX(-64deg); transition: opacity 0.2s linear, transform 0.32s ease-in; }
+:global(.js:not(.still)) .stand:global(.on) { opacity: 1; transform: perspective(1300px) rotateX(0deg); transition: opacity 0.25s linear 0.16s, transform 0.95s var(--snap) 0.16s; }
+
+.next, .tallOnly { display: none; }
+
+/* the certificate leans behind the report */
+.pair { position: relative; }
+.cert { position: absolute; right: 93%; bottom: 5%; width: 64%; transform: rotate(-6deg); }
+.pair > :last-child { position: relative; }
+
+/* On a phone the steps are a deck to swipe, one screen tall */
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .names { display: none; }
+  .scene { height: auto; z-index: 3; background: var(--cream); padding-bottom: 60px; }
+  .stage { position: relative; height: auto; overflow: visible; }
+  .intro { position: relative; top: auto; left: auto; translate: none; width: auto; margin: 0 var(--gutter); padding: clamp(60px, 10svh, 112px) 0 18px; }
+  .title { width: min(100%, 44svh); }
+  .lead { margin-top: 0.9em; }
+  :global(.js:not(.still)) .scene .stage :global(.hold) { pointer-events: auto; opacity: 1; clip-path: none; transform: none; transition: none; animation: none; }
+  :global(.js:not(.still)) .scene .stage .title > * { opacity: 1; transform: none; font-stretch: calc(var(--wd) * 1%); transition: none; }
+  .wideOnly { display: none; }
+  .tallOnly { display: inline; }
+  /* in reach the whole way down a card */
+  .tabs { position: sticky; top: 0; left: auto; z-index: 4; margin: 0; padding: 10px calc(var(--gutter) + 4.6px) 12px; background: linear-gradient(var(--cream) 82%, rgb(250 245 236 / 0)); }
+  .tabs button { height: 44px; }
+  .list { display: flex; align-items: flex-start; transition: height 0.35s var(--snap); gap: 12px; padding: 4px var(--gutter) 8px; overflow: auto hidden; -webkit-mask: linear-gradient(#000, #000) 50% 0 / calc(100% - 34px) 100% no-repeat, linear-gradient(#000 calc(100% - 72px), transparent); mask: linear-gradient(#000, #000) 50% 0 / calc(100% - 34px) 100% no-repeat, linear-gradient(#000 calc(100% - 72px), transparent); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .list::-webkit-scrollbar { display: none; }
+  /* the first card sets the height from the very first paint. If the script had to trim the deck later, everything below would
+     move, and a reload or a direct link would land in the wrong place */
+  :global(.js) .list > li:not(:first-child) { margin-bottom: -9999px; }
+  .step { position: relative; inset: auto; display: flex; flex-direction: column; flex: 0 0 min(calc(100vw - 2 * var(--gutter) - 16px), 520px); padding: 22px 20px 18px; border-radius: 22px; background: var(--mint); box-shadow: inset 0 0 0 2.5px var(--ink); scroll-snap-align: center; pointer-events: auto; }
+  .copy { width: auto; }
+  .line { font-size: clamp(1.75rem, 8.2vw, 3rem); font-stretch: 100%; }
+  .text { margin-top: 0.8em; font-size: 1rem; line-height: 1.4; }
+  .points { margin-top: 0.5em; font-size: 0.9375rem; }
+  .points li { padding: 0.35em 0 0.35em 24px; }
+  .points li::before { top: 0.5em; }
+  .stand { width: 100%; margin: 16px 0 0; }
+  .next { display: flex; align-items: center; gap: 9px; min-height: 48px; margin-top: auto; padding-top: 10px; text-align: left; font-weight: 700; font-size: 1rem; }
+  .pair { display: flex; flex-direction: column-reverse; }
+  .cert { position: relative; right: auto; bottom: auto; width: 84%; margin: 18px auto 10px; transform: rotate(-2deg); }
+}
+
+/* motion off, or no scripts: five steps down the page */
+:global(html.still) .scene, :global(html:not(.js)) .scene { z-index: 2; height: auto; padding: 100px 0 70px; background: var(--cream); }
+:global(html.still) .stage, :global(html:not(.js)) .stage { position: static; height: auto; overflow: visible; }
+:global(html.still) .intro, :global(html:not(.js)) .intro { position: static; translate: none; width: auto; padding: 0 var(--gutter); }
+:global(html.still) .title, :global(html:not(.js)) .title { width: min(100%, 640px); }
+:global(html.still) .tabs, :global(html:not(.js)) .tabs { display: none; }
+:global(html.still) .step, :global(html:not(.js)) .step { position: static; margin: 56px var(--gutter) 0; padding-top: 34px; border-top: 2.5px solid var(--ink); pointer-events: auto; align-items: start; }
+:global(html.still) .stand, :global(html:not(.js)) .stand { align-self: start; margin-top: 8px; }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  :global(html.still) .step, :global(html:not(.js)) .step { margin: 0; padding: 22px 20px 18px; border: 0; }
+  :global(html.still) .tabs { display: flex; }
+}

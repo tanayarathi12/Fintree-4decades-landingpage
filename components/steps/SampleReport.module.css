@@ -1,0 +1,19 @@
+.dialog { width: min(920px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 auto; padding: 0; border: 0; background: none; color: var(--ink); }
+.dialog::backdrop { background: rgb(14 14 14 / 0.72); }
+.dialog[open] { animation: rise 0.55s var(--snap); }
+.dialog[open]::backdrop { animation: dim 0.3s linear; }
+@keyframes rise { from { transform: translateY(9vh); opacity: 0; } }
+@keyframes dim { from { opacity: 0; } }
+.sheet { display: flex; flex-direction: column; height: 100%; padding-top: max(16px, 3vh); }
+.sheet header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 28px 14px 24px; border-radius: 22px 22px 0 0; background: var(--mint); }
+.sheet h2 { font-size: clamp(1.125rem, 2.4vw, 1.5rem); font-weight: 760; letter-spacing: -0.015em; line-height: 1.1; }
+.pages { flex: 1; overflow: auto; overscroll-behavior: contain; display: grid; gap: 14px; padding: 14px; background: #dfe7e0; }
+.pages img { width: 100%; height: auto; border-radius: 6px; background: #fff; }
+.sheet h2 { margin-right: auto; }
+.zoom { display: none; }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) {
+  .sheet header { gap: 14px; padding: 12px 22px 12px 18px; }
+  .sheet header :global(.btn) { padding: 0 1.1em; }
+  .zoom { display: inline-flex; min-width: 108px; }
+  .pages[data-big='true'] img { width: 250%; max-width: none; }
+}

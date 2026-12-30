@@ -1,0 +1,15 @@
+/* as wide and tall as the mark itself */
+/* the foot of the first card stands on the start of the line below, the last one's shoulder at its end */
+.fan { container-type: inline-size; position: relative; width: 104.6%; margin-left: -4.6%; aspect-ratio: 413 / 252; }
+.card { position: absolute; left: 0; bottom: 0; height: 100%; aspect-ratio: 5.2 / 7.3; transform: var(--at); transform-origin: 100% 100%; transition: transform 0.75s var(--snap); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.body { position: absolute; inset: 0; border-radius: 9.6% / 6.85%; overflow: hidden; background: #fbfff8; box-shadow: 0 0 0 1px rgb(14 14 14 / 0.16), 0 14px 26px rgb(11 21 18 / 0.18); transition: transform 0.35s var(--snap); }
+.card canvas { display: block; width: 100%; height: 100%; }
+/* behind the first one only an edge can be seen, so it is plain, with the name along it like the spine of a book */
+.plain { position: absolute; inset: 0; background: #fbfff8; transition: opacity 0.35s 0.42s; }
+.plain::before { content: ''; position: absolute; inset: 2.9% 4.2%; border-radius: 6.4% / 4.4%; background: var(--c); box-shadow: inset 0 0 0 max(1.5px, 0.35cqw) var(--ink); }
+.plain b { position: absolute; right: 0; bottom: 8%; width: 28%; display: grid; place-items: center start; writing-mode: vertical-rl; rotate: 180deg; font-size: calc(3.5cqw / var(--k)); font-weight: 760; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+.card[data-front='true'] .plain { opacity: 0; transition-delay: 0s; }
+@media (hover: hover) { .card:hover .body { transform: translateY(var(--up)); } }
+/* one card at first, then the hand opens */
+:global(.js:not(.still)) .card { transform: var(--first) translateY(120svh); }
+:global(.js:not(.still)) :global(.seen) .card { transform: var(--at); transition: transform 0.95s calc(var(--i) * 0.07s) var(--snap); }
